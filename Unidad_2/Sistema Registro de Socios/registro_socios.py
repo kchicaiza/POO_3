@@ -34,7 +34,7 @@ txt_nombre.setPlaceholderText("Ingrese el nombre")
 txt_direccion.setPlaceholderText("Ingrese la dirección")
 txt_direccion.setMaximumHeight(60)
 cbx_tipo_cuenta.addItems(["Seleccionar", "Ahorros", "Corriente"])
-tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección", "Términos Aceptados"])
+tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección", "Términos"])
 
 def guardar_socio():
     nombre = txt_nombre.text()
