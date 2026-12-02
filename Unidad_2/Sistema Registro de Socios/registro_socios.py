@@ -28,21 +28,26 @@ lgenero.addWidget(rb_femenino)
 cbx_acepto_terminos = QCheckBox("Acepto los términos y condiciones")
 btn_guardar = QPushButton("Guardar socio")
 btn_limpiar = QPushButton("Limpiar formulario")
-tabla = QTableWidget(0, 6)    
+tabla = QTableWidget(0, 6)
+txt_telefono = QLineEdit()    
 txt_cedula.setPlaceholderText("Ingrese la cédula")
 txt_nombre.setPlaceholderText("Ingrese el nombre")
 txt_direccion.setPlaceholderText("Ingrese la dirección")
+txt_telefono.setPlaceholderText("Ingrese el teléfono")
 txt_direccion.setMaximumHeight(60)
 cbx_tipo_cuenta.addItems(["Seleccionar", "Ahorros", "Corriente"])
-tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección", "Términos"])
+tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección", "Teléfono"])
 
 def guardar_socio():
+    if len(txt_cedula.text()) != 10 or not txt_cedula.text().isdigit():
+        QMessageBox.warning(ventana, "Error de validación", "La cédula debe tener 10 dígitos.")
+        return
     nombre = txt_nombre.text()
     cedula = txt_cedula.text()
     direccion = txt_direccion.toPlainText()
+    telefono = txt_telefono.text()
     tipo_cuenta = cbx_tipo_cuenta.currentText()
     genero = "Masculino" if rb_masculino.isChecked() else "Femenino" if rb_femenino.isChecked() else ""
-    terminos_aceptados = "Sí" if cbx_acepto_terminos.isChecked() else "No"
     fila = tabla.rowCount()
     tabla.insertRow(fila)
     tabla.setItem(fila, 0, QTableWidgetItem(cedula))
@@ -50,7 +55,7 @@ def guardar_socio():
     tabla.setItem(fila, 2, QTableWidgetItem(tipo_cuenta))
     tabla.setItem(fila, 3, QTableWidgetItem(genero))
     tabla.setItem(fila, 4, QTableWidgetItem(direccion))
-    tabla.setItem(fila, 5, QTableWidgetItem(terminos_aceptados))
+    tabla.setItem(fila, 5, QTableWidgetItem(telefono))
     QMessageBox.information(ventana, "Registro guardado", "El socio se ha registrado correctamente.")
     limpiar_formulario()
 
@@ -62,7 +67,8 @@ def limpiar_formulario():
     rb_masculino.setChecked(False)
     rb_femenino.setChecked(False)
     cbx_acepto_terminos.setChecked(False)
-
+    txt_telefono.clear()
+    
 btn_guardar.clicked.connect(guardar_socio)
 btn_limpiar.clicked.connect(limpiar_formulario)
 formulario.addRow(QLabel("Cédula:"), txt_cedula)
