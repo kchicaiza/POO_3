@@ -28,13 +28,13 @@ lgenero.addWidget(rb_femenino)
 cbx_acepto_terminos = QCheckBox("Acepto los términos y condiciones")
 btn_guardar = QPushButton("Guardar socio")
 btn_limpiar = QPushButton("Limpiar formulario")
-tabla = QTableWidget(0, 5)    
+tabla = QTableWidget(0, 6)    
 txt_cedula.setPlaceholderText("Ingrese la cédula")
 txt_nombre.setPlaceholderText("Ingrese el nombre")
 txt_direccion.setPlaceholderText("Ingrese la dirección")
 txt_direccion.setMaximumHeight(60)
 cbx_tipo_cuenta.addItems(["Seleccionar", "Ahorros", "Corriente"])
-tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección"])
+tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género", "Dirección", "Términos Aceptados"])
 
 def guardar_socio():
     nombre = txt_nombre.text()
@@ -50,6 +50,7 @@ def guardar_socio():
     tabla.setItem(fila, 2, QTableWidgetItem(tipo_cuenta))
     tabla.setItem(fila, 3, QTableWidgetItem(genero))
     tabla.setItem(fila, 4, QTableWidgetItem(direccion))
+    tabla.setItem(fila, 5, QTableWidgetItem(terminos_aceptados))
     QMessageBox.information(ventana, "Registro guardado", "El socio se ha registrado correctamente.")
     limpiar_formulario()
 
