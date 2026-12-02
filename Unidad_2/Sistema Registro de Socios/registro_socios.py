@@ -16,6 +16,7 @@ formulario = QFormLayout()
 lgenero = QHBoxLayout()
 lhorizontal = QHBoxLayout()
 lbl_titulo = QLabel("REGISTRO DE SOCIOS") 
+lbl_total_socios = QLabel("Total de socios registrados: 0")
 columna.addWidget(lbl_titulo)   
 txt_cedula = QLineEdit()
 txt_nombre = QLineEdit()
@@ -28,8 +29,9 @@ lgenero.addWidget(rb_femenino)
 cbx_acepto_terminos = QCheckBox("Acepto los términos y condiciones")
 btn_guardar = QPushButton("Guardar socio")
 btn_limpiar = QPushButton("Limpiar formulario")
+btn_eliminar_socio = QPushButton("Eliminar socio")
 tabla = QTableWidget(0, 6)
-txt_telefono = QLineEdit()    
+txt_telefono = QLineEdit()
 txt_cedula.setPlaceholderText("Ingrese la cédula")
 txt_nombre.setPlaceholderText("Ingrese el nombre")
 txt_direccion.setPlaceholderText("Ingrese la dirección")
@@ -41,6 +43,18 @@ tabla.setHorizontalHeaderLabels(["Cédula", "Nombre", "Tipo de Cuenta", "Género
 def guardar_socio():
     if len(txt_cedula.text()) != 10 or not txt_cedula.text().isdigit():
         QMessageBox.warning(ventana, "Error de validación", "La cédula debe tener 10 dígitos.")
+        return
+    if not txt_nombre.text() or not txt_direccion.toPlainText() or not txt_telefono.text():
+        QMessageBox.warning(ventana, "Error de validación", "Todos los campos son obligatorios.")
+        return
+    if cbx_tipo_cuenta.currentText() == "Seleccionar":
+        QMessageBox.warning(ventana, "Error de validación", "Seleccione un tipo de cuenta.")
+        return
+    if not rb_masculino.isChecked() and not rb_femenino.isChecked():
+        QMessageBox.warning(ventana, "Error de validación", "Seleccione un género.")
+        return
+    if not cbx_acepto_terminos.isChecked():
+        QMessageBox.warning(ventana, "Error de validación", "Debe aceptar los términos y condiciones.")
         return
     nombre = txt_nombre.text()
     cedula = txt_cedula.text()
@@ -56,6 +70,7 @@ def guardar_socio():
     tabla.setItem(fila, 3, QTableWidgetItem(genero))
     tabla.setItem(fila, 4, QTableWidgetItem(direccion))
     tabla.setItem(fila, 5, QTableWidgetItem(telefono))
+    lbl_total_socios.setText(f"Total de socios registrados: {tabla.rowCount()}")
     QMessageBox.information(ventana, "Registro guardado", "El socio se ha registrado correctamente.")
     limpiar_formulario()
 
@@ -68,12 +83,25 @@ def limpiar_formulario():
     rb_femenino.setChecked(False)
     cbx_acepto_terminos.setChecked(False)
     txt_telefono.clear()
-    
+
+def eliminar_socio():
+    fila_seleccionada = tabla.currentRow()
+    if fila_seleccionada >= 0:
+        confirmacion = QMessageBox.question(ventana, "Confirmar eliminación", "¿Está seguro de eliminar este socio?", QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
+        if confirmacion == QMessageBox.StandardButton.Yes:
+            tabla.removeRow(fila_seleccionada)
+            lbl_total_socios.setText(f"Total de socios registrados: {tabla.rowCount()}")
+            QMessageBox.information(ventana, "Socio eliminado", "El socio ha sido eliminado correctamente.")
+    else:
+        QMessageBox.warning(ventana, "Error", "Seleccione un socio para eliminar.")
+
 btn_guardar.clicked.connect(guardar_socio)
 btn_limpiar.clicked.connect(limpiar_formulario)
+btn_eliminar_socio.clicked.connect(eliminar_socio)
 formulario.addRow(QLabel("Cédula:"), txt_cedula)
 formulario.addRow(QLabel("Nombre:"), txt_nombre)
 formulario.addRow(QLabel("Dirección:"), txt_direccion)
+formulario.addRow(QLabel("Teléfono:"), txt_telefono)
 formulario.addRow(QLabel("Tipo de Cuenta:"), cbx_tipo_cuenta)
 formulario.addRow(QLabel("Género:"), lgenero)
 columna.addLayout(formulario)
@@ -81,7 +109,10 @@ columna.addWidget(cbx_acepto_terminos)
 columna.addLayout(lhorizontal)
 lhorizontal.addWidget(btn_guardar)
 lhorizontal.addWidget(btn_limpiar)
+lhorizontal.addWidget(btn_eliminar_socio)
 columna.addWidget(tabla)
+columna.addWidget(lbl_total_socios)
+
 
 contenedor.setLayout(columna)
 ventana.setCentralWidget(contenedor)
