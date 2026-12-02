@@ -44,8 +44,11 @@ def guardar_socio():
     if len(txt_cedula.text()) != 10 or not txt_cedula.text().isdigit():
         QMessageBox.warning(ventana, "Error de validación", "La cédula debe tener 10 dígitos.")
         return
-    if not txt_nombre.text().strip() or not txt_direccion.toPlainText().strip() or not txt_telefono.text().strip():
+    if not txt_nombre.text().strip() or not txt_direccion.toPlainText().strip():
         QMessageBox.warning(ventana, "Error de validación", "Todos los campos son obligatorios.")
+        return
+    if len(txt_telefono.text()) != 10 or not txt_telefono.text().isdigit():
+        QMessageBox.warning(ventana, "Error de validación", "El teléfono debe tener 10 dígitos.")
         return
     if cbx_tipo_cuenta.currentText() == "Seleccionar":
         QMessageBox.warning(ventana, "Error de validación", "Seleccione un tipo de cuenta.")
@@ -55,9 +58,6 @@ def guardar_socio():
         return
     if not cbx_acepto_terminos.isChecked():
         QMessageBox.warning(ventana, "Error de validación", "Debe aceptar los términos y condiciones.")
-        return
-    if len(txt_telefono.text()) != 10 or not txt_telefono.text().isdigit():
-        QMessageBox.warning(ventana, "Error de validación", "El teléfono debe tener 10 dígitos.")
         return
     nombre = txt_nombre.text()
     cedula = txt_cedula.text()
