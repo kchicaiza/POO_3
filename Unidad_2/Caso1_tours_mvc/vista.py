@@ -7,7 +7,6 @@ from PyQt6.uic import loadUi
 CARPETA = Path(__file__).parent
 
 class Vista(QMainWindow):
-    """Solo lee y muestra. No valida ni decide nada: eso lo hace el modelo."""
 
     def __init__(self):
         super().__init__()
@@ -27,7 +26,6 @@ class Vista(QMainWindow):
     def _actualizar_boton_anular(self):
         self.btn_anular.setEnabled(self.tabla_reservas.currentRow() >= 0)
 
-    # ---------- LEER (equivalente a los pedir_... de consola) ----------
     def datos_tour(self):
         nombre = self.txt_nombre.text()
         precio = float(self.txt_precio.text().replace(",", "."))
@@ -48,7 +46,6 @@ class Vista(QMainWindow):
             return None
         return int(self.tabla_reservas.item(fila, 0).text())
 
-    # ---------- MOSTRAR ----------
     def mostrar_tours(self, tours):
         self.tabla_tours.setRowCount(0)
         for t in tours:
@@ -89,7 +86,6 @@ class Vista(QMainWindow):
         self.lbl_estado.setText(f"Error: {texto}")
         QMessageBox.warning(self, "Error", str(texto))
 
-    # ---------- LIMPIAR ----------
     def limpiar_tour(self):
         self.txt_nombre.clear()
         self.txt_precio.clear()
